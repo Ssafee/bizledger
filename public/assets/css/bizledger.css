@@ -1,0 +1,64 @@
+/* BizLedger additions on top of the Sneat theme */
+.navbar-logo { max-height: 30px; max-width: 110px; }
+.pre-line { white-space: pre-line; }
+.app-brand-logo .icon-base { font-size: 1.9rem; }
+
+.lines-wrap { padding: 0 .5rem; }
+.lines-table { table-layout: fixed; width: 100%; }
+.lines-table > :not(caption) > * > * { padding: .6rem .4rem; vertical-align: top; }
+.lines-table .c-unit { width: 90px; } .lines-table .c-qty { width: 100px; } .lines-table .c-price { width: 130px; }
+.lines-table .c-disc { width: 190px; } .lines-table .c-tax { width: 150px; } .lines-table .c-total { width: 125px; } .lines-table .c-x { width: 48px; }
+.lines-table .line-total { padding-top: .55rem; font-weight: 500; text-align: right; overflow-wrap: anywhere; }
+.no-tax .tax-col { display: none !important; }
+.line-note { font-size: .8125rem; margin-top: .35rem; }
+.line-error { font-size: .8125rem; color: var(--bs-danger); margin-top: .25rem; }
+
+.invoice-totals > div, .invoice-totals .tax-row { display: flex; justify-content: space-between; padding: .3rem 0; }
+.invoice-totals #taxRows { display: block; padding: 0; }
+.invoice-totals dt { font-weight: 400; } .invoice-totals dd { margin: 0; }
+.invoice-totals .grand { border-top: 1px solid var(--bs-border-color); margin-top: .4rem; padding-top: .7rem; font-size: 1.2rem; }
+.invoice-totals .grand dt, .invoice-totals .grand dd { font-weight: 600; color: var(--bs-heading-color); }
+
+.suggest { position: fixed; z-index: 1090; background: var(--bs-paper-bg, #fff); border: 1px solid var(--bs-border-color); border-radius: .375rem; box-shadow: 0 .25rem 1rem rgba(34,48,62,.18); max-height: 300px; overflow-y: auto; }
+.suggest [role=option] { padding: .5rem .85rem; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; }
+.suggest [role=option][aria-selected=true], .suggest [role=option]:hover { background: var(--bs-primary-bg-subtle); }
+.suggest .empty { padding: .6rem .85rem; color: var(--bs-secondary-color); }
+.suggest small { color: var(--bs-secondary-color); }
+
+.template-thumb { height: 300px; overflow: hidden; position: relative; background: #e9ebf0; border-radius: .375rem .375rem 0 0; }
+.template-thumb iframe { width: 860px; height: 1200px; border: 0; transform-origin: 0 0; pointer-events: none; position: absolute; left: 0; top: 0; }
+
+@media (max-width: 991px) {
+  .lines-table thead { display: none; }
+  .lines-table, .lines-table tbody { display: block; }
+  .lines-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem .5rem; padding: .75rem .5rem; border-bottom: 1px solid var(--bs-border-color); }
+  .lines-table td { border: 0; padding: .2rem !important; width: auto !important; }
+  .lines-table td.c-name { grid-column: 1 / -1; }
+  .lines-table td[data-label]::before { content: attr(data-label); display: block; font-size: .75rem; color: var(--bs-secondary-color); }
+  .lines-table td.c-x { text-align: right; }
+}
+
+/* Softer buttons: the free Sneat edition has label badges but no label buttons */
+.btn-label-primary { --c: var(--bs-primary); --b: var(--bs-primary-bg-subtle); }
+.btn-label-secondary { --c: var(--bs-heading-color); --b: var(--bs-secondary-bg-subtle); }
+.btn-label-danger { --c: var(--bs-danger); --b: var(--bs-danger-bg-subtle); }
+.btn-label-success { --c: #3f7d1c; --b: var(--bs-success-bg-subtle); }
+[class*="btn-label-"] { color: var(--c); background: var(--b); border-color: transparent; }
+[class*="btn-label-"]:hover, [class*="btn-label-"]:active { color: var(--c) !important; background: color-mix(in srgb, var(--b) 85%, #000) !important; border-color: transparent !important; }
+.btn-text-danger { color: var(--bs-danger); }
+.btn-text-danger:hover { background: var(--bs-danger-bg-subtle); color: var(--bs-danger); }
+
+/* Darker secondary text for readability */
+:root, [data-bs-theme=light] { --bs-secondary-color: #69727d; }
+.text-body-secondary, .form-text { color: #69727d !important; }
+
+/* Sneat's yellow and green text is too light on its own pale backgrounds */
+.alert-warning, .bg-label-warning { color: #7a5200 !important; }
+.alert-success, .bg-label-success { color: #35701a !important; }
+.alert-danger, .bg-label-danger { color: #b3220a !important; }
+.bg-label-info { color: #046a7c !important; }
+
+.fbr-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; }
+.fbr-fields .wide { grid-column: 1 / -1; }
+.guide-steps > li { margin-bottom: 1.5rem; padding-left: .35rem; }
+.guide-steps > li::marker { font-weight: 600; color: var(--bs-primary); }

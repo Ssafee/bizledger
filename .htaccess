@@ -1,0 +1,10 @@
+# Local Laragon fallback: its virtual host may point at the project root.
+# In production point the web server's document root directly at /public.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
