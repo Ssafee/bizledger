@@ -25,3 +25,7 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Local database dump and logos for the first upload. Never commit.
+/deploy-data
+/composer.phar
