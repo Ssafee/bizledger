@@ -46,7 +46,9 @@ If `deploy.sh` says PHP is older than 8.3, run it as `PHP=/opt/cpanel/ea-php83/r
 1. cPanel > **phpMyAdmin** > select the new database > **Import** > `deploy-data/bizledger.sql`. Import into an empty database, before running `deploy.sh` the second time.
 2. cPanel > **File Manager**: upload the contents of `deploy-data/logos/` into `bizledger/storage/app/private/logos/` (so the file ends up at `logos/1/....png`).
 
-**B. Start empty.** Skip the import. After step 8, run `php artisan bizledger:create-admin` to create the Super Admin. Seeders do not run in production.
+**B. Seed the same demo data.** After step 8, run `php artisan bizledger:seed-demo`. It creates the Super Admin and ABC Traders with the same customers, products, invoices and payments as a local `db:seed` (only the logo is missing: upload it in the company settings). Running it twice adds nothing.
+
+**C. Start empty.** Skip the import. After step 8, run `php artisan bizledger:create-admin` to create the Super Admin. Seeders do not run in production.
 
 ### 8. Finish
 

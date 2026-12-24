@@ -9,7 +9,7 @@ class SuperAdminSeeder extends Seeder
 {
     public function run(): void
     {
-        if (app()->isProduction()) {
+        if (DatabaseSeeder::blocked()) {
             return;
         }
 

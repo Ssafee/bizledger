@@ -17,7 +17,7 @@ class DemoCompanySeeder extends Seeder
 {
     public function run(Tenant $tenant, InvoiceService $invoices, PaymentService $payments): void
     {
-        if (app()->isProduction()) {
+        if (DatabaseSeeder::blocked()) {
             return;
         }
 
